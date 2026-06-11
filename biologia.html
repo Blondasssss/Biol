@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prezentacja z semestru 2: Kręgowce</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --color-bg-main: #1b262c;
+            --color-bg-card: #0f4c75;
+            --color-accent-blue: #3282b8;
+            --color-accent-light: #bbe1fa;
+            --color-text-dark: #111111;
+            --color-text-light: #ffffff;
+            --color-muted: #a0aec0;
+            --font-header: 'Oswald', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--color-bg-main);
+            color: var(--color-text-light);
+            font-family: var(--font-body);
+            padding: 60px 20px;
+            display: block;
+        }
+
+        .presentation-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .slide {
+            background-color: var(--color-bg-card);
+            border-radius: 16px;
+            padding: 50px;
+            margin-bottom: 80px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .slide-header-zone {
+            border-bottom: 3px solid var(--color-accent-blue);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .slide-index {
+            font-size: 14px;
+            color: var(--color-accent-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-header);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            color: var(--color-accent-light);
+        }
+
+        h2 {
+            font-size: 38px;
+            color: var(--color-accent-light);
+        }
+
+        h3 {
+            font-size: 24px;
+            color: var(--color-accent-light);
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #e2e8f0;
+        }
+
+        .intro-container {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .intro-container h1 {
+            font-size: 64px;
+            margin-bottom: 25px;
+        }
+
+        .intro-divider {
+            width: 120px;
+            height: 6px;
+            background-color: var(--color-accent-blue);
+            margin: 30px auto;
+            border-radius: 3px;
+        }
+
+        .intro-subtitle {
+            font-size: 22px;
+            color: var(--color-accent-light);
+            font-weight: 300;
+        }
+
+        .meta-info {
+            margin-top: 60px;
+            font-size: 14px;
+            color: var(--color-muted);
+        }
+
+        .info-block {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-left: 5px solid var(--color-accent-blue);
+            padding: 25px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 25px;
+        }
+
+        .info-block h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--color-accent-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-block h4 i {
+            color: var(--color-accent-blue);
+        }
+
+        .data-table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: var(--color-accent-blue);
+            color: var(--color-text-light);
+            padding: 16px 20px;
+            font-family: var(--font-header);
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background-color: rgba(15, 76, 117, 0.6);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(50, 130, 184, 0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-cold {
+            background-color: #2a9d8f;
+            color: white;
+        }
+
+        .badge-warm {
+            background-color: #e76f51;
+            color: white;
+        }
+
+        .grid-layout-three {
+            display: block;
+            margin-top: 20px;
+        }
+
+        .grid-card {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .grid-card-icon {
+            font-size: 36px;
+            color: var(--color-accent-blue);
+            margin-bottom: 20px;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, rgba(50, 130, 184, 0.3) 0%, rgba(15, 76, 117, 0.3) 100%);
+            border: 1px solid var(--color-accent-blue);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .summary-box h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .custom-bullet-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .custom-bullet-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .custom-bullet-list li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--color-accent-blue);
+            font-size: 18px;
+        }
+
+        .author-tag {
+            text-align: right;
+            margin-top: 40px;
+            font-family: var(--font-header);
+            font-size: 18px;
+            color: var(--color-accent-light);
+            letter-spacing: 1px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-layout-three {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+            .grid-card {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-wrapper">
+
+        <div class="slide" id="slide-title">
+            <div class="intro-container">
+                <span class="slide-index">Projekt Edukacyjny</span>
+                <h1>Prezentacja z semestru 2</h1>
+                <div class="intro-divider"></div>
+                <p class="intro-subtitle">Kompleksowe Omówienie Charakterystyki i Przeglądu Kręgowców</p>
+                <p>Materiał dydaktyczny zgodny z podstawą programową dla klasy 6 szkoły podstawowej.</p>
+                <div class="meta-info">
+                    <p>Przedmiot: Biologia</p>
+                    <p>Zakres tematyczny: Ryby, Płazy, Gady, Ptaki, Ssaki</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header-zone">
+                <span class="slide-index">Slajd 02</span>
+                <h2>Wprowadzenie do Świata Kręgowców</h2>
+            </div>
+            <p>Kręgowce (Vertebrata) to najbardziej zaawansowana ewolucyjnie grupa zwierząt na Ziemi. Ich główną cechą charakterystyczną jest obecność wewnętrznego szkieletu osiowego, którego kluczowym elementem jest kręgosłup chroniący rdzeń kręgowy.</p>
+            
+            <div class="info-block">
+                <h4><i class="fa-solid fa-bone"></i> Główny Plan Budowy Kręgowców</h4>
+                <p>Ciało kręgowców jest symetryczne dwubocznie i zazwyczaj wyraźnie podzielone na głowę, tułów oraz ogon. Poza tym posiadają z reguły dwie pary kończyn osadzonych na pasach kostnych.</p>
+            </div>
+
+            <div class="info-block">
+                <h4><i class="fa-solid fa-heart-pulse"></i> Zaawansowane Układy Wewnętrzne</h4>
+                <p>Wszystkie kręgowce posiadają zamknięty układ krwionośny z wieloczęściowym sercem, silnie rozwinięty ośrodkowy układ nerwowy składający się z mózgowia i rdzenia kręgowego, a także zaawansowane narządy zmysłów.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header-zone">
+                <span class="slide-index">Slajd 03</span>
+                <h2>Podział Kręgowców ze względu na Termoregulację</h2>
+            </div>
+            <p>Jednym z najważniejszych kryteriów podziału kręgowców ułatwiającym zrozumienie ich ekologii jest zdolność do utrzymywania stałej temperatury ciała niezależnie od warunków zewnętrznych.</p>
+
+            <div class="grid-layout-three" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="grid-card">
+                    <div class="grid-card-icon"><i class="fa-solid fa-snowflake"></i></div>
+                    <h3>Zmiennocieplność</h3>
+                    <p>Temperatura ich ciała bezpośrednio zależy od temperatury otoczenia. Przy spadkach temperatury zapadają w stan odrętwienia zimowego.</p>
+                    <p><strong>Przedstawiciele:</strong> Ryby, Płazy, Gady.</p>
+                </div>
+
+                <div class="grid-card">
+                    <div class="grid-card-icon"><i class="fa-solid fa-fire"></i></div>
+                    <h3>Stałocieplność</h3>
+                    <p>Posiadają wewnętrzne mechanizmy regulacji termicznej. Mogą zachować pełną aktywność życiową w skrajnych warunkach klimatycznych.</p>
+                    <p><strong>Przedstawiciele:</strong> Ptaki, Ssaki.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header-zone">
+                <span class="slide-index">Slajd 04</span>
+                <h2>Ryby - Pierwotne Kręgowce Wodne</h2>
+            </div>
+            <p>Ryby stanowią najliczniejszą gromadę kręgowców. Są perfekcyjnie przystosowane do trwałego bytowania w środowisku wodnym, zarówno w wodach słodkich, jak i słonych.</p>
+
+            <div class="info-block">
+                <h4><i class="fa-solid fa-water"></i> Adaptacje Morfologiczne do Środowiska</h4>
+                <p>Opływowy kształt ciała zmniejsza opór mechaniczny podczas ruchu. Skóra jest bogata w gruczoły śluzowe i pokryta łuskami, co pełni funkcje ochronne.</p>
+            </div>
+
+            <div class="info-block">
+                <h4><i class="fa-solid fa-lungs"></i> Układ Oddechowy i Narządy Specjalne</h4>
+                <p>Narządem wymiany gazowej są skrzela ukryte pod pokrywami skrzelowymi. Ponadto ryby posiadają linię naboczną (narząd zmysłu odbierający drgania wody) oraz pęcherz pławny ułatwiający regulację głębokości.</p>
+            </div>
+
+            <div class="info-block">
+                <h4><i class="fa-solid fa-venus-mars"></i> Rozmnażanie i Rozwój</h4>
+                <p>Większość ryb jest rozdzielnopłciowa i jajororodna. Zapłodnienie zachodzi zewnętrznie w wodzie. Samica składa ikrę, którą samiec polewa mleczem.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header-zone">
+                <span class="slide-index">Slajd 05</span>
+                <h2>Płazy - Zwierzęta Dwuśrodowiskowe</h2>
+            </div>
+            <p>Płazy reprezentują stadium ewolucyjne pośrednie między środowiskiem wodnym a lądowym. Choć postacie dorosłe żyją na lądzie, ich rozród i rozwój larwalny są ściśle związane z wodą.</p>
+
+            <ul class="custom-bullet-list">
+                <li><strong>Cienka, naga skóra:</strong> Pozbawiona łusek, stale pokryta śluzem. Odgrywa kluczową rolę w procesie oddychania skórnego.</li>
+                <li><strong>Układ oddechowy:</strong> Słabo rozwinięte, workowate płuca wspomagane przez silnie unaczynioną skórę i błonę jamy gębowej.</li>
+                <li><strong>Cykl życiowy (Przeobrażenie):</strong> Z jaj (skrzeku) wylęgają się kijanki. Posiadają one ogon i skrzela. W toku metamorfozy wykształcają kończyny i płuca.</li>
+                <li><strong>Podział systematyczny:</strong> Dzielimy je na płazy ogoniaste (salamandry, traszki) oraz bezogonowe (żaby, ropuchy, rzekotki).</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header-zone">
+                <span class="slide-index">Slajd 06</span>
+                <h2>Gady - Pierwsi Niezależni Zdobywcy Lądu</h2>
+            </div>
+            <p>Gady to grupa kręgowców, która całkowicie zerwała zależność od środowiska wodnego dzięki wykształceniu szeregu barier anatomofizjologicznych zabezpieczających przed wysychaniem.</p>
+
+            <div class="grid-layout-three">
+                <div class="grid-card">
+                    <div class="grid-card-icon"><i class="fa-solid fa-shield"></i></div>
+                    <h3>Sucha Skóra</h3>
+                    <p>Gruba, sucha skóra pokryta rogowymi łuskami lub tarczkami skutecznie zapobiega utracie wody z organizmu.</p>
+                </div>
+                <div class="grid-card">
+                    <div class="grid-card-icon"><i class="fa-solid fa-egg"></i></div>
+                    <h3>Jaja Owodniowe</h3>
+                    <p>Wyposażone w wapienną lub skórzastą skorupkę oraz błony płodowe chroniące zarodek, umożliwiają rozwój na suchym lądzie.</p>
+                </div>
+                <div class="grid-card">
+                    <div class="grid-card-icon"><i class="fa-solidfa-arrows-spin"></i></div>
+                    <h3>Rozwój Prosty</h3>
+                    <p>U gadów nie występuje stadium larwalne. Z jaj klują się młode osobniki młodociane, przypominające morfologicznie rodziców.</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 25px;">Współcześnie żyjące gady reprezentowane są przez cztery główne rzędy: jaszczurki, węże, żółwie oraz krokodyle.</p>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header-zone">
+                <span class="slide-index">Slajd 07</span>
+                <h2>Ptaki - Władcy Przestworzy</h2>
+            </div>
+            <p>Ptaki to grupa stałocieplnych kręgowców, u których cały plan budowy anatomicznej został podporządkowany zdolności do aktywnego lotu kosztem minimalizacji masy ciała.</p>
+
+            <div class="info-block">
+                <h4><i class="fa-solid fa-feather"></i> Pokrycie Ciała i Kończyny</h4>
+                <p>Przednie kończyny zostały przekształcone w skrzydła. Skóra jest cienka i pozbawiona gruczołów (oprócz gruczołu kuprowego), pokryta piórami pełniącymi funkcje termoizolacyjne i aerodynamiczne.</p>
+            </div>
+
+            <div class="info-block">
+                <h4><i class="fa-solid fa-wind"></i> Układ Oddechowy i Pneumatyzacja Kości</h4>
+                <p>Ptaki posiadają kości pneumatyczne wypełnione powietrzem, co znacznie obniża ciężar właściwy. Układ oddechowy wyposażony jest w worki powietrzne zapewniające tzw. mechanizm podwójnego oddychania.</p>
+            </div>
+
+            <div class="info-block">
+                <h4><i class="fa-solid fa-gauge-high"></i> Wysokie Tempo Metabolizmu</h4>
+                <p>Stałocieplność w połączeniu z bardzo sprawnym, czterodziałowym sercem umożliwia generowanie potężnych ilości energii niezbędnej do napędzania skrzydeł.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header-zone">
+                <span class="slide-index">Slajd 08</span>
+                <h2>Ssaki - Najwyższy Stopień Rozwoju</h2>
+            </div>
+            <p>Ssaki reprezentują szczytową grupę ewolucyjną kręgowców. Osiągnęły ogromny sukces ekologiczny dzięki plastyczności zachowań wynikającej z doskonałego rozwoju mózgowia.</p>
+
+            <ul class="custom-bullet-list">
+                <li><strong>Gruczoły mlekowe:</strong> Unikalna cecha synapomorficzna. Samice produkują mleko będące kompletnym pokarmem dla nowo narodzonego potomstwa.</li>
+                <li><strong>Pokrycie ciała owłosieniem:</strong> Obecność włosów lub sierści stanowi doskonałą warstwę izolacji termicznej wspierającą proces stałocieplności.</li>
+                <li><strong>Żyworodność i łożysko:</strong> Większość ssaków (łożyskowce) rozwija się wewnątrz organizmu matki, co zapewnia zarodkowi maksymalne bezpieczeństwo.</li>
+                <li><strong>Zróżnicowanie uzębienia:</strong> Zęby są heterodontyczne (podzielone na siekacze, kły, przedtrzonowe i trzonowe) dostosowane do rodzaju pobieranego pokarmu.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header-zone">
+                <span class="slide-index">Slajd 09</span>
+                <h2>Zbiorcze Zestawienie Porównawcze Gromad</h2>
+            </div>
+            <p>Poniższa tabela stanowi syntetyczne podsumowanie najważniejszych cech diagnostycznych wszystkich pięciu omawianych gromad kręgowców w drugim semestrze.</p>
+
+            <div class="data-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cecha Anatomiczna</th>
+                            <th>Ryby</th>
+                            <th>Płazy</th>
+                            <th>Gady</th>
+                            <th>Ptaki</th>
+                            <th>Ssaki</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Termoregulacja</strong></td>
+                            <td><span class="badge badge-cold">Zmiennocieplne</span></td>
+                            <td><span class="badge badge-cold">Zmiennocieplne</span></td>
+                            <td><span class="badge badge-cold">Zmiennocieplne</span></td>
+                            <td><span class="badge badge-warm">Stałocieplne</span></td>
+                            <td><span class="badge badge-warm">Stałocieplne</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pokrycie Skóry</strong></td>
+                            <td>Łuski i śluz</td>
+                            <td>Naga, wilgotna</td>
+                            <td>Rogowe łuski</td>
+                            <td>Pióra</td>
+                            <td>Włosy / Sierść</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Narząd Oddechowy</strong></td>
+                            <td>Skrzela</td>
+                            <td>Płuca i skóra</td>
+                            <td>Płuca gąbczaste</td>
+                            <td>Płuca z workami</td>
+                            <td>Płuca pęcherzykowe</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Budowa Serca</strong></td>
+                            <td>1 przedsionek, 1 komora</td>
+                            <td>2 przedsionki, 1 komora</td>
+                            <td>2 przedsionki, komora z przegrodą</td>
+                            <td>2 przedsionki, 2 komory</td>
+                            <td>2 przedsionki, 2 komory</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Środowisko Rozrodu</strong></td>
+                            <td>Wodne</td>
+                            <td>Wodne</td>
+                            <td>Lądowe</td>
+                            <td>Lądowe</td>
+                            <td>Lądowe</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-header-zone">
+                <span class="slide-index">Slajd 10</span>
+                <h2>Znaczenie Kręgowców w Biosferze</h2>
+            </div>
+            <p>Kręgowce zajmują kluczowe pozycje na wyższych poziomach troficznych w strukturze ekosystemów całego świata, wpływając bezpośrednio na stabilność biologiczną planety.</p>
+
+            <div class="grid-layout-three">
+                <div class="grid-card">
+                    <div class="grid-card-icon"><i class="fa-solid fa-code-fork"></i></div>
+                    <h3>Łańcuchy Pokarmowe</h3>
+                    <p>Jako drapieżniki najwyższych rzędów regulują populacje bezkręgowców oraz mniejszych ssaków i ptaków, zapobiegając gradacjom szkodników.</p>
+                </div>
+                <div class="grid-card">
+                    <div class="grid-card-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3>Rola w Gospodarce</h3>
+                    <p>Stanowią dla człowieka fundamentalne źródło pokarmu, surowców przemysłowych (skóra, pierze) oraz wspomagają rolnictwo poprzez zapylanie i roznoszenie nasion.</p>
+                </div>
+                <div class="grid-card">
+                    <div class="grid-card-icon"><i class="fa-solid fa-biohazard"></i></div>
+                    <h3>Wskaźniki Czystości</h3>
+                    <p>Wiele gatunków kręgowców (zwłaszcza płazy) pełni rolę bioindykatorów informujących o stopniu degradacji i zanieczyszczenia środowiska naturalnego.</p>
+                </div>
+            </div>
+
+            <div class="summary-box">
+                <h3>Podsumowanie Semestru 2</h3>
+                <p>Zrozumienie ewolucyjnego przejścia od kręgowców zmiennocieplnych (związanych z wodą) do stałocieplnych (całkowicie niezależnych od czynników zewnętrznych) stanowi klucz do zrozumienia bioróżnorodności otaczającego nas świata zwierząt.</p>
+            </div>
+
+            <div class="author-tag">
+                <p>Prezentację przygotował: Blondas</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
